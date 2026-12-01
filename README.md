@@ -1,7 +1,7 @@
 # NOLGIA Skills
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-1.12.3-green.svg)](./.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.13.0-green.svg)](./.claude-plugin/plugin.json)
 [![Skills](https://img.shields.io/badge/skills-4-blueviolet.svg)](#skills)
 
 Agent skills for generating images, video, and audio on [NOLGIA](https://nolgia.ai). They teach Claude Code, Cursor, Codex, and any agent that loads Markdown skills how to drive the [`nolgia` CLI](https://github.com/nolgiainc/nolgia-cli): pick a model from the live catalog, submit and follow jobs, keep characters consistent, direct multi-shot video, produce vertical UGC ads, and assemble clips into one finished video.
@@ -51,6 +51,8 @@ nolgia skills install --target dir --dir ~/.cursor/skills
 More options, including Cursor and Codex, in [INSTALL.md](https://github.com/nolgiainc/nolgia-skills/blob/main/INSTALL.md). To let your agent do the install, paste [INSTALL_FOR_AGENTS.md](https://github.com/nolgiainc/nolgia-skills/blob/main/INSTALL_FOR_AGENTS.md) into it.
 
 For the NOLGIA MCP server and a `/nolgia` command in Cursor, see [nolgiainc/cursor-plugin](https://github.com/nolgiainc/cursor-plugin).
+
+Also submitted for listing in Grok Bot and Cursor (xAI's plugin marketplace); there the plugin connects the hosted NOLGIA MCP server, so no CLI is needed.
 
 ## Skills
 

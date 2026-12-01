@@ -1,7 +1,7 @@
 ---
 name: nolgia-ugc-ads
 description: "Produce vertical (9:16) UGC-style ad videos on NOLGIA: persona spec, consistent character portraits, app-screenshot B-roll, a lip-synced talking head from a voiceover, and face-safe text overlay rules. Use when: the user wants TikTok, Reels or Shorts ads, testimonial or influencer-style content, a talking-head product pitch, or one character scaled across many ad variants. NOT for: cinematic short films or trailers (use nolgia-video-prompting), single images or plain clips without an ad structure (use nolgia-platform), or horizontal TV spots."
-version: 1.12.3
+version: 1.13.0
 author: NOLGIA
 license: MIT
 metadata:
@@ -27,20 +27,21 @@ ad. Never reuse screenshots across characters — it kills authenticity.
 
 ```bash
 # Portrait: head/shoulders in the UPPER 60% of frame (lower 40% = text space).
-# Name the model: with none the CLI falls back to a flux model, never the lane
-# for people. People photos run on seedream-v5-pro at 2k with Aura off (the
-# owner's blind people-model test, 2026-11-04); a portrait that holds the
-# product stays on gpt-image-2.5-flare.
-nolgia gen image --model seedream-v5-pro --quality 2k --aura false --aspect-ratio 9:16 \
+# Name the model so every variant renders on the same one. People photos run
+# on seedream-5.5 at 2k with Aura off (NOLGIA's people-photo pick; its
+# predecessor Seedream 5.0 Pro won the owner's blind people-model tests,
+# November 2026); a portrait that holds the product stays on gpt-image-2.5-flare.
+nolgia gen image --model seedream-5.5 --quality 2k --aura false --aspect-ratio 9:16 \
   --prompt "<persona visual spec>, selfie framing, golden hour" --out marcus.png
 
-# Screenshots (3-5, each one narrative-specific)
-nolgia gen image --prompt "phone messaging UI: unread 9pm quote request from a customer..." --out s1.png
+# Screenshots (3-5, each one narrative-specific). UI text must read, so name
+# gpt-image-2.6-flare (NOLGIA's lettering pick); type the real copy in post anyway.
+nolgia gen image --model gpt-image-2.6-flare --aspect-ratio 9:16 --prompt "phone messaging UI: unread 9pm quote request from a customer..." --out s1.png
 
 # Voiceover: a TTS model plus a voice from its catalog (the default audio
 # model makes music, not speech)
-nolgia voices list --model fal-ai/elevenlabs/tts/eleven-v3
-nolgia gen audio --model fal-ai/elevenlabs/tts/eleven-v3 --voice <voice id> \
+nolgia voices list --model elevenlabs-tts-v3
+nolgia gen audio --model elevenlabs-tts-v3 --voice <voice id> \
   --prompt "<the 15s script>" --out vo.mp3
 ```
 
@@ -58,10 +59,13 @@ long as the audio and billed on its duration, so leave `--duration-seconds`
 off. Price a lip-sync batch from the catalog, not from `--cost-only`:
 `nolgia models get heygen-avatar-iv` quotes a 5-second clip, so scale that by
 each voiceover's length (`--cost-only` does not read `--audio-ref` and would
-quote 5 seconds however long the track is). For a
+quote 5 seconds however long the track is). `kling-avatar` is the other
+lip-sync model (tracks up to 30 s); compare both in `nolgia models get`. For a
 performance with more body movement, generate a silent base clip on
-`minimax-h3` (`--input marcus.png --duration-seconds 15`) and cut the
-lip-synced shots into it; step 4's B-roll hides the joins.
+`seedance-2.5` (`--input marcus.png --quality 480p --aspect-ratio 9:16
+--generate-audio false --duration-seconds 15`; NOLGIA's pick for a creator
+holding a product) and cut the lip-synced shots into it; step 4's B-roll hides
+the joins. Not `minimax-h3`: its stream smears a photoreal face.
 
 ## 4. The timeline (what makes it an ad)
 

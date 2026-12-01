@@ -1,7 +1,7 @@
 ---
 name: nolgia-video-prompting
 description: "Directing craft for NOLGIA video generation: the film standard (references with stated jobs, casting and styling for the role, location plates, one structured prompt per take, written cuts at the genre's rhythm, best of N takes, sound, typeset words, the realism finish), plus the breathing pattern, per-shot sound design and the keep-what-works iteration loop. Use when: writing or fixing video prompts, planning a multi-clip production, a short film, a series episode, a trailer, a commercial or a music video on NOLGIA, or deciding which shots to regenerate. NOT for: platform mechanics such as auth, flags, jobs and credits (use nolgia-platform), vertical UGC ad pipelines (use nolgia-ugc-ads), or still-image prompting."
-version: 1.12.3
+version: 1.13.0
 author: NOLGIA
 license: MIT
 metadata:
@@ -91,7 +91,7 @@ in-house short came out looking like AI (2026-10-31). The order that works:
 ### References, not keyframes
 
 - **Every take carries 2 to 5 references, each with a stated job and what not to
-  take from it** (`--element`, up to 9 on `seedance-2.5` and `minimax-h3`):
+  take from it** (`--element`, up to 30 on `seedance-2.5` and 9 on `minimax-h3`):
   "@Image1 is Mara's cast sheet: her face, build, hair and wet work jacket only;
   not the grey backdrop, the panel layout or the pose." "@Image2 is the harbour
   plate looking north: geography and light direction only; not the opening frame."
@@ -104,8 +104,9 @@ in-house short came out looking like AI (2026-10-31). The order that works:
   or `minimax-h3` it rides as an element ("@Image1 is the opening frame of
   segment 1"), since both refuse a start frame together with reference media.
   That is model specific: `kling-v4` takes a start frame beside elements, and
-  `wan-3.0` takes a start frame only. Element images run 0.4 to 2.5 in aspect
-  ratio.
+  `wan-3.0` takes a start frame or references (up to 10 images and 5 clips),
+  never both in one request. Element images run 0.4 to 2.5 in aspect ratio on
+  Seedance.
 - **Grok takes its start frame alone.** On `grok-imagine-video-1.5` send `--input`
   with no `--element`: with elements it ignores the start frame. Its prompt
   limit is 4,096 characters and it has no 21:9.
@@ -123,13 +124,15 @@ in-house short came out looking like AI (2026-10-31). The order that works:
 - **Aura off** (`--aura false`) for every live action casting still, sheet, plate
   and keyframe: Aura appends model beauty and makeup text, and that face rides
   into the video. Never write beauty words (flawless, poreless, glass smooth,
-  lit from within, dewy, symmetrical). Stills by job: `gpt-image-2.5-flare` for
-  words that must read and product sheets from the real photos; `seedream-v5-pro`
-  at `2k` first and `gpt-image-2.5-flare` beside it for people, picked by eye
-  (the owner's blind people-model test, 2026-11-04: Seedream the most real; a
-  person holding a product or a beauty item stays on Flare first); plates on
-  `seedream-v5-pro` (or `nano-banana-2.1`); sheets and state edits on
-  `nano-banana-pro` or Flare; never a flux model for people or commercial frames.
+  lit from within, dewy, symmetrical). Stills by job: `gpt-image-2.6-flare` for
+  words that must read; `gpt-image-2.5-flare` for product sheets from the real
+  photos; `seedream-5.5` at `2k` first and `gpt-image-2.5-flare` beside it for
+  people, picked by eye (the owner's blind people-model tests, November 2026,
+  picked Seedream as the most real, first on Seedream 5.0 Pro, which 5.5
+  replaces as the lane; a person holding a product or a beauty item stays on
+  Flare first); plates on `seedream-5.5` (or `nano-banana-2.1`); sheets and
+  state edits on `nano-banana-pro` or Flare; never a flux model for people or
+  commercial frames.
 - **One composite sheet per role**: one image on mid grey (#808080), no labels: full
   body front and back with the heads masked, plus one large face panel, made by
   editing the approved cast still so the face holds. One face, one person per
@@ -366,7 +369,7 @@ and the default camera bans).
   but Seedance with voice references matched each voice better, articulated more
   and kept the skin real (0.28 bits per pixel against H3's 0.048).
   - **One voice audio reference per speaker**: a 5 to 8 s line on
-    `elevenlabs-tts-v3` (about 2 credits) in the character's register, using a
+    `elevenlabs-tts-v3` (a couple of credits) in the character's register, using a
     different sentence from the script, attached with `--audio-ref` in speaker
     order, each with a job: "[Audio 1] is the COOK's one and only voice: match
     this timbre; never play it, never repeat its words."
@@ -406,9 +409,10 @@ and the default camera bans).
 |---|---|---|---|
 | 21:9 | 480p and 720p (720p renders 1470x630; 1080p refused) | 768p (1568x672) | no: compose 16:9 for the crop |
 | 4:3 | 480p and 720p | yes | yes |
-| 16:9, 9:16 | 480p, 720p, 1080p | yes | yes |
+| 16:9, 9:16 | 480p, 720p, 1080p, 4K (upscaled from 1080p) | yes | yes |
 
-`seedream-v5-pro` stills have no 21:9 (use `nano-banana-pro`). Topaz on a 21:9 take
+`seedream-5.5` and `nano-banana-pro` stills take 21:9 (the older `seedream-v5-pro`
+does not). Topaz on a 21:9 take
 is untested: treat that upscale as open. Re-read `nolgia models get <model>` before
 quoting a frame.
 
@@ -419,8 +423,9 @@ quoting a frame.
   performance shot. Veo is no longer offered: a request naming a Veo id
   renders on `omni-1.2-flash`, which is untested for people who must read as
   real.
-- **The cheaper lanes, offered as options, never forced** (5 s at 720p: `wan-3.0`
-  28 credits, `kling-v4` 44, `seedance-2.5` 66; check `nolgia models get`).
+- **The cheaper lanes, offered as options, never forced** (at 720p `wan-3.0`
+  costs well under half of `seedance-2.5` and `kling-v4` about two thirds;
+  quote the live prices from `nolgia models get`).
   `kling-v4` is the budget lane for silent B roll, establishing shots, atmosphere
   and static photographic wides: image to video from a finished keyframe, 4 to 8 s,
   one move and one action, ending "single continuous shot; everything else in the
@@ -428,8 +433,7 @@ quoting a frame.
   hero close ups. Its audio is always on: send `strip_audio: true` in the API body
   for a silent file. `wan-3.0` is not routed yet for its one corpus job: the
   distilled films used Wan (2.7) for a stylized character speaking a supplied
-  voice track, and our `wan-3.0` takes a start frame only, with no audio
-  reference. For silent B roll it may be offered as the cheapest option, never the
+  voice track, and our `wan-3.0` takes no audio reference. For silent B roll it may be offered as the cheapest option, never the
   proven one: a lean prompt ending "No dialogue.", `strip_audio: true`, and a
   conform in the edit (Wan renders 30 fps, Seedance and Kling 24). Everything else, every
   photoreal person speaking included, stays on `seedance-2.5`.
@@ -449,7 +453,7 @@ quoting a frame.
   any appear, move the artifact words out and keep the spec as properties of the
   image (an in-house short came back with streaks and rounded corners).
 - **The realism post chain, in this order**: pick the take's resolution per shot.
-  Native 1080p (16:9 and 9:16, about 2.1 times the 720p price) for hero people
+  Native 1080p (16:9 and 9:16, more than twice the 720p price) for hero people
   shots and print that must read: on the models' originals (2026-11-02) it beat
   720p plus Topaz, with photographed pores, condensation and small print where
   Topaz invents texture and redraws print. An older bakeoff that found the

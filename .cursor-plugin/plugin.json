@@ -1,25 +1,27 @@
 {
-  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "nolgia",
   "displayName": "NOLGIA",
-  "version": "1.12.3",
-  "description": "Generate images, video, and audio on NOLGIA, direct multi-shot video, and produce vertical UGC ads, all through the nolgia CLI.",
+  "version": "1.13.0",
+  "description": "Generate images, video, audio, and 3D models on NOLGIA, direct multi-shot video, and produce vertical UGC ads. Works through the hosted NOLGIA MCP server with NOLGIA sign-in, so cloud agents such as Grok Bot need nothing installed, and through the nolgia CLI where one is installed.",
   "author": {
-    "name": "NOLGIA",
-    "url": "https://nolgia.ai"
+    "name": "NOLGIA"
   },
+  "publisher": "NOLGIA",
   "homepage": "https://nolgia.ai",
   "repository": "https://github.com/nolgiainc/nolgia-skills",
   "license": "MIT",
   "category": "ai-content",
-  "logo": "./assets/logo.png",
+  "logo": "./assets/logo-plate.png",
   "keywords": [
     "nolgia",
+    "mcp",
     "image-generation",
     "video-generation",
     "audio-generation",
     "text-to-speech",
     "multi-shot",
     "ugc"
-  ]
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
 }
